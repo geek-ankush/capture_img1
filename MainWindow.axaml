@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vlc="clr-namespace:LibVLCSharp.Avalonia;assembly=LibVLCSharp.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        x:Class="capture_img.MainWindow"
+        Title="Capture Image from RTSP">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Video View for Live Stream -->
+        <vlc:VideoView x:Name="VideoView" Grid.Row="0" Grid.Column="0"/>
+        
+        <!-- Image Preview Panel -->
+        <StackPanel Grid.Row="0" Grid.Column="1" Margin="10">
+            <TextBlock Text="Captured Images" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <ScrollViewer Height="400">
+                <StackPanel x:Name="ImagesPanel" Spacing="10"/>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Button Panel -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="10">
+            <Button Content="Capture Image" Click="OnCaptureClicked" Padding="15,10" FontSize="14"/>
+            <Button x:Name="RetakeButton" Content="Retake" Click="OnRetakeClicked" Padding="15,10" FontSize="14" IsEnabled="False"/>
+            <Button x:Name="ApproveButton" Content="Approve" Click="OnApproveClicked" Padding="15,10" FontSize="14" IsEnabled="False" Background="Green" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Status Message -->
+        <TextBlock x:Name="StatusMessage" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="" Margin="10" Foreground="DarkGreen" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
